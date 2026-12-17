@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewTaskAssignment } from './CrewTaskAssignment.js';
+import type { Isco6129ConceptNode } from './Isco6129ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FarmSafetyOfficerJudgment {
+export namespace Isco6129CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'judgmentText'
-    | 'judgmentTimestamp'
-    | 'officerId'
-    | 'overrideActive'
-    | 'scopeCategory'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gatedTasks: CrewTaskAssignment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6129ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace FarmSafetyOfficerJudgment {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace FarmSafetyOfficerJudgment {
     /**
      *   property status: active
      *
-     *   display name: 'JudgmentText'
+     *   display name: 'MappingRelation'
      */
-    readonly judgmentText: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JudgmentTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly judgmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfficerId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly officerId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OverrideActive'
+     *   display name: 'TargetConceptCode'
      */
-    readonly overrideActive: $PropType['boolean'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeCategory'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly scopeCategory: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace FarmSafetyOfficerJudgment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FarmSafetyOfficerJudgment, FarmSafetyOfficerJudgment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6129CrosswalkEdge, Isco6129CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FarmSafetyOfficerJudgment.Props = keyof FarmSafetyOfficerJudgment.Props,
-  > = $Osdk.Instance<FarmSafetyOfficerJudgment, OPTIONS, K>;
+    K extends keyof Isco6129CrosswalkEdge.Props = keyof Isco6129CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6129CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FarmSafetyOfficerJudgment.Props = keyof FarmSafetyOfficerJudgment.Props,
+    K extends keyof Isco6129CrosswalkEdge.Props = keyof Isco6129CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FarmSafetyOfficerJudgment extends $ObjectTypeDefinition {
+export interface Isco6129CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FarmSafetyOfficerJudgment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6129CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FarmSafetyOfficerJudgment.ObjectSet;
-    props: FarmSafetyOfficerJudgment.Props;
-    linksType: FarmSafetyOfficerJudgment.Links;
-    strictProps: FarmSafetyOfficerJudgment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FarmSafetyOfficerJudgment';
-    description: "A record of a safety officer's judgment or override — immutable from the scheduling robot's perspective.";
-    displayName: 'Farm Safety Officer Judgment';
+    objectSet: Isco6129CrosswalkEdge.ObjectSet;
+    props: Isco6129CrosswalkEdge.Props;
+    linksType: Isco6129CrosswalkEdge.Links;
+    strictProps: Isco6129CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6129CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6129 concepts to external registries.';
+    displayName: 'ISCO-6129 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface FarmSafetyOfficerJudgment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gatedTasks: $ObjectMetadata.Link<CrewTaskAssignment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco6129ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface FarmSafetyOfficerJudgment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface FarmSafetyOfficerJudgment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JudgmentText'
+       *   display name: 'MappingRelation'
        */
-      judgmentText: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JudgmentTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      judgmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfficerId'
+       *   display name: 'RepositoryAnchorId'
        */
-      officerId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OverrideActive'
+       *   display name: 'TargetConceptCode'
        */
-      overrideActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeCategory'
+       *   display name: 'TargetSchemeCode'
        */
-      scopeCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface FarmSafetyOfficerJudgment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FarmSafetyOfficerJudgment';
+    rid: 'ri.Isco6129CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FarmSafetyOfficerJudgment = {
+export const Isco6129CrosswalkEdge = {
   type: 'object',
-  apiName: 'FarmSafetyOfficerJudgment',
+  apiName: 'Isco6129CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FarmSafetyOfficerJudgment',
+    rid: 'ri.Isco6129CrosswalkEdge',
   },
-} satisfies FarmSafetyOfficerJudgment & { internalDoNotUseMetadata: { rid: string } } as FarmSafetyOfficerJudgment;
+} satisfies Isco6129CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6129CrosswalkEdge;
